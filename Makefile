@@ -30,4 +30,4 @@ check-publish:
 	python3 scripts/check_outputs.py --require-private --history
 
 test:
-	python3 -m unittest discover -s tests -q
+	$(PY) -m unittest discover -s tests -q
