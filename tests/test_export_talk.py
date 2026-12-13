@@ -35,7 +35,8 @@ class SlideText(unittest.TestCase):
     def test_shortened_first_title_does_not_replace_the_subtitle(self):
         title = "A very long title that certainly runs well past the sixty character limit here"
         deck = [self.export(title, "Real subtitle")]
-        self.assertEqual(export_talk.markdown(deck, 2).splitlines()[2], "Real subtitle")
+        self.assertEqual(export_talk.markdown(deck, 2, "my-talk").splitlines()[2], "Real subtitle")
+        self.assertIn("[web page](https://kristjanhs.github.io/talks/my-talk/)", export_talk.markdown(deck, 2, "my-talk"))
         self.assertIn('<p class="sub">Real subtitle</p>', export_talk.page(deck, 2))
 
 

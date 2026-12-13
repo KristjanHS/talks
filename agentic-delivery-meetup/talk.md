@@ -2,7 +2,7 @@
 
 Guardrails, feedback loops and checks for AI-assisted delivery
 
-Slides as [PDF](talk.pdf) and [PowerPoint](talk.pptx); the same talk as a [web page](index.html).
+Slides as [PDF](talk.pdf) and [PowerPoint](talk.pptx); the same talk as a [web page](https://kristjanhs.github.io/talks/agentic-delivery-meetup/).
 
 ## 1. Agents do the typing; I decide how it is checked
 

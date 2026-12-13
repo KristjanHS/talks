@@ -78,13 +78,17 @@ def image(n: int, width: int) -> str:
     return f"slides/slide-{n:0{width}d}.png"
 
 
-def markdown(deck: list[dict], width: int) -> str:
+PAGES = "https://kristjanhs.github.io/talks"  # GitHub shows index.html as source, so talk.md links here
+
+
+def markdown(deck: list[dict], width: int, folder: str) -> str:
     first = deck[0]
     md = [f"# {first['title']}", ""]
     if first["subtitle"]:
         md += [first["subtitle"], ""]
     md += [
-        "Slides as [PDF](talk.pdf) and [PowerPoint](talk.pptx); the same talk as a [web page](index.html).",
+        "Slides as [PDF](talk.pdf) and [PowerPoint](talk.pptx); "
+        f"the same talk as a [web page]({PAGES}/{folder}/).",
         "",
     ]
     for s in deck:
@@ -165,7 +169,7 @@ def main(argv: list[str]) -> int:
     if missing:
         print(f"error: slide image(s) missing under {talk}: {missing}", file=sys.stderr)
         return 1
-    (talk / "talk.md").write_text(markdown(deck, width))
+    (talk / "talk.md").write_text(markdown(deck, width, talk.resolve().name))
     (talk / "index.html").write_text(page(deck, width))
     print(f"export ........ {talk}/talk.md, {talk}/index.html  ({len(deck)} slides)")
     return 0
