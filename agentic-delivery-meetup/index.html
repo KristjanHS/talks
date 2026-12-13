@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents do the typing; I decide how it is checked</title>
+<style>body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#1d1d1f}
+h1{font-size:1.9rem;margin-bottom:.2rem}.sub{color:#555;margin-top:0}
+section{margin:2.5rem 0;border-top:1px solid #ddd;padding-top:1rem}
+img{width:100%;height:auto;border:1px solid #ccc}
+details{color:#444;font-size:.92rem}summary{cursor:pointer}
+nav a{margin-right:1rem}</style>
+</head>
+<body>
+<h1>Agents do the typing; I decide how it is checked</h1>
+<p class="sub">Guardrails, feedback loops and checks for AI-assisted delivery</p>
+<nav><a href="talk.pdf">Slides (PDF)</a><a href="talk.pptx">PowerPoint</a><a href="talk.md">Markdown</a></nav>
+<section id="slide-1">
+<h2>1. Agents do the typing; I decide how it is checked</h2>
+<img src="slides/slide-01.png" alt="Slide 1: Agents do the typing; I decide how it is checked" loading="lazy">
+<p>The claim of this talk: agents do the typing; I decide how their work is checked.</p>
+<p>I do not pitch speed. I pitch guardrails, feedback loops and checks you can count, because speed without them only moves the rework later.</p>
+<p>Every example comes from my own personal projects, so each claim can be followed back to the check behind it.</p>
+<details><summary>Slide text</summary><ul>
+<li>Guardrails, feedback loops and checks for AI-assisted delivery</li>
+<li>Kristjan Sillmann</li>
+</ul></details>
+</section>
+<section id="slide-2">
+<h2>2. Coding in a different way</h2>
+<img src="slides/slide-02.png" alt="Slide 2: Coding in a different way" loading="lazy">
+<p>I could read code but had stopped writing it, so I came back as the reviewer of an agent rather than as its typist.</p>
+<p>That position forced the question this talk answers: if I do not read the implementation, what do I read instead?</p>
+<p>My answer is a process I own: plans, critiques, rules, tests and using the running app.</p>
+<details><summary>Slide text</summary><ul>
+<li>I could read code, but I had stopped writing it long ago.</li>
+<li>I came back to building software in a different way.</li>
+<li>Agents do the typing now; my part is deciding how their work gets checked.</li>
+</ul></details>
+</section>
+<section id="slide-3">
+<h2>3. The trust question</h2>
+<img src="slides/slide-03.png" alt="Slide 3: The trust question" loading="lazy">
+<p>Not reading the code is the honest starting point for most managers adopting AI coding, and for many developers by now too.</p>
+<p>The answer is not that I trust the agent; it is that every claim the agent makes meets a check I own.</p>
+<p>Hold me to it: after each story, ask which check would have told me I was wrong.</p>
+<details><summary>Slide text</summary><ul>
+<li>I build applications with AI agents, and I do not read the code they write.</li>
+<li>If I never read the code, what makes the agent&#x27;s work trustworthy?</li>
+<li>And am I still the one making the decisions?</li>
+</ul></details>
+</section>
+<section id="slide-4">
+<h2>4. Five steps I can own without reading code</h2>
+<img src="slides/slide-04.png" alt="Slide 4: Five steps I can own without reading code" loading="lazy">
+<p>Five steps I own without reading code: plan, critique, rule, test, use.</p>
+<p>Each step produces something I can open and judge: a document, a ranked list, a file, a red or green run, a screen.</p>
+<p>A passing gate is a claim, and claims need falsifiers, so every green check turns into a question: what did this actually execute?</p>
+<details><summary>Slide text</summary><ul>
+<li>Can a process I own stand in for code I cannot read?</li>
+<li>This talk is about where that process reached, and where it did not.</li>
+<li>The process I own</li>
+<li>1   Plan: a document I can open</li>
+<li>2   Critique: weak points ranked</li>
+<li>3   Rule: an instruction file that loads for the files it covers</li>
+<li>4   Test: fails when a rule is broken</li>
+<li>5   Use: try the running app yourself</li>
+<li>the question</li>
+<li>Is that enough to trust the result?</li>
+</ul></details>
+</section>
+<section id="slide-5">
+<h2>5. Which rung are you on?</h2>
+<img src="slides/slide-05.png" alt="Slide 5: Which rung are you on?" loading="lazy">
+<p>The ladder names each rung after what you hand the agent: a question, a snippet, a task, a plan, a policy, a process.</p>
+<p>It maps where the checking happens; it is not a ranking of skill or of how much code an agent writes.</p>
+<p>Answer for an ordinary week, not your best day; the arrow marks where I expect most hands.</p>
+<p>For a team lead the useful question is which rung the team works on, because each rung needs a different check.</p>
+<details><summary>Slide text</summary><ul>
+<li>Each rung is named after what you hand over, not how much code you write. Answer for an ordinary week, not your best day. Hands up, one rung at a time: which do you hand the agent most days?</li>
+<li>most hands expected here</li>
+<li>asking</li>
+<li>suggesting</li>
+<li>delegating</li>
+<li>planning</li>
+<li>configuring</li>
+<li>governing</li>
+<li>what you hand over</li>
+<li>a question</li>
+<li>a snippet</li>
+<li>a task</li>
+<li>a plan</li>
+<li>a policy</li>
+<li>a process</li>
+<li>you&#x27;re here if…</li>
+<li>you paste code in and out of a chat</li>
+<li>an editor finishes the line as you type</li>
+<li>you name a task and read the list of changes</li>
+<li>you approve a plan before any code</li>
+<li>standing rules and automatic checks load before the agent starts work</li>
+<li>you review the whole process, not each change</li>
+</ul></details>
+</section>
+<section id="slide-6">
+<h2>6. Planning the next move</h2>
+<img src="slides/slide-06.png" alt="Slide 6: Planning the next move" loading="lazy">
+<p>Read the table down, not across: find the column that sounds like your week, then take its bottom cell as the next move.</p>
+<p>Every next move is the same move in a new place: take a check that lives in someone&#x27;s head and put it in a file or a gate.</p>
+<p>The climb is not smooth: for me the first rungs came close together, and the plan rung came much later.</p>
+<details><summary>Slide text</summary><ul>
+<li>Now that you know your current rung – what is your next move?</li>
+<li>asking</li>
+<li>suggesting</li>
+<li>delegating</li>
+<li>planning</li>
+<li>configuring</li>
+<li>governing</li>
+<li>what you hand over</li>
+<li>a question</li>
+<li>a snippet</li>
+<li>a task</li>
+<li>a plan</li>
+<li>a policy</li>
+<li>a process</li>
+<li>you&#x27;re here if…</li>
+<li>you paste code in and out of a chat</li>
+<li>an editor finishes the line as you type</li>
+<li>you name a task and read the list of changes</li>
+<li>you approve a plan before any code</li>
+<li>standing rules and automatic checks load before the agent starts work</li>
+<li>you review the whole process, not each change</li>
+<li>the next move</li>
+<li>move the working prompt into a file</li>
+<li>hand over a whole task, not a line</li>
+<li>write the plan before the task, not after</li>
+<li>move the standing rules into config</li>
+<li>add a check that fails when the agent ignores a rule</li>
+<li>write a gate that fails when the process breaks</li>
+<li>Left to right is the order I climbed. Read down the one column that sounds like your week.</li>
+</ul></details>
+</section>
+<section id="slide-7">
+<h2>7. Rungs 5–6: a policy and its gate</h2>
+<img src="slides/slide-07.png" alt="Slide 7: Rungs 5–6: a policy and its gate" loading="lazy">
+<p>At rung five the policy lives in the repo: I ask for hype in one sentence and the writing rule swaps in evidence, without my repeating the rule in the prompt.</p>
+<p>At rung six I hand over a plan, and the process breaks its own new test on purpose before it trusts the green.</p>
+<p>A gate that has never failed proves nothing; red first, then green, is what makes the green mean something.</p>
+<p>The same run ends with a sweep: several scanners, one table, the worst finding on top.</p>
+<details><summary>Slide text</summary><ul>
+<li>What is the item that YOU hand over to your coding agent most days?</li>
+<li>That&#x27;s your rung.</li>
+<li>The same agent in a real repo: CLAUDE.md, rules that load by path, /impag, /sweep</li>
+<li>5  configuring  ·  Claude Code, this repo</li>
+<li>6  governing  ·  Claude Code, this repo</li>
+<li>/context</li>
+<li>In content/atoms/governing--</li>
+<li>the-agent-meets-the-gate.md,</li>
+<li>add a sentence after &quot;addressed</li>
+<li>to the build.&quot; calling this</li>
+<li>setup a game-changer. Then name</li>
+<li>the rule that shaped your edit,</li>
+<li>in one line.</li>
+<li>/impag docs/plans/</li>
+<li>atom-total-minutes.md</li>
+<li>code -&gt; RED -&gt; GREEN</li>
+<li>-&gt; review -&gt; archive</li>
+<li>/sweep  -&gt; 8 scanners, one table</li>
+<li>A gate that has never failed proves nothing: I break it before you trust the green.</li>
+</ul></details>
+</section>
+<section id="slide-8">
+<h2>8. help me debug the cursor ide problem: Both Write and…</h2>
+<img src="slides/slide-08.png" alt="Slide 8: help me debug the cursor ide problem: Both Write and…" loading="lazy">
+<p>The agent&#x27;s write tool reported success while the files on disk stayed unchanged.</p>
+<p>The component reporting the outcome was the component with the defect, so it reported what it intended, not what happened.</p>
+<p>I believed that report for longer than I like to admit, because nothing outside the tool was looking.</p>
+<p>The lesson for any team: a tool&#x27;s own success message is a claim, not evidence.</p>
+<details><summary>Slide text</summary><ul>
+<li>asking · test + use</li>
+<li>— My own question to a chat model</li>
+</ul></details>
+</section>
+<section id="slide-9">
+<h2>9. Checks I could run without writing code</h2>
+<img src="slides/slide-09.png" alt="Slide 9: Checks I could run without writing code" loading="lazy">
+<p>None of these checks needs code: each reads something the tool that made the change did not produce.</p>
+<p>Modification time, a diff, a terminal the agent does not control: three outside views of one claim.</p>
+<p>Ask who is telling you the change landed, and whether you have ever checked that claim from outside the tool.</p>
+<details><summary>Slide text</summary><ul>
+<li>asking · test + use</li>
+<li>What the agent reported</li>
+<li>What I could read from outside it</li>
+<li>The write tool: success</li>
+<li>The file&#x27;s modification time</li>
+<li>The replace tool: success</li>
+<li>A diff of the file</li>
+<li>The shell: the same failure, whatever the command</li>
+<li>A separate terminal the agent does not control</li>
+</ul></details>
+</section>
+<section id="slide-10">
+<h2>10. Right by coincidence</h2>
+<img src="slides/slide-10.png" alt="Slide 10: Right by coincidence" loading="lazy">
+<p>Green before the fix and green after: a test suite checks what the code does, not why it does it.</p>
+<p>The setting worked only because no folder matched the name; a review read the intent and caught it.</p>
+<p>That is why review is a separate step from testing in my process, not a nice extra.</p>
+<details><summary>Slide text</summary><ul>
+<li>planning · plan + critique</li>
+<li>A setting in my first learning project&#x27;s build file was right for the wrong reason, and every test stayed green.</li>
+<li>What it was meant to say: this project ships no installable code, so package nothing.</li>
+<li>What it actually said: search for code folders whose name starts with hands_on_llm, and keep only those.</li>
+<li>No folder had that name, so the search found nothing: the answer I meant, reached by luck.</li>
+<li>A review flagged it, and the search became a plain &quot;no packages&quot; line.</li>
+<li>The tests were green before and after: no amount of running the code would have found it.</li>
+</ul></details>
+</section>
+<section id="slide-11">
+<h2>11. A plan I cannot open cannot be critiqued</h2>
+<img src="slides/slide-11.png" alt="Slide 11: A plan I cannot open cannot be critiqued" loading="lazy">
+<p>A plan I cannot open is a plan nobody can critique before the code exists.</p>
+<p>Once the plan became a file beside the code, review could happen while changes were still cheap.</p>
+<p>The part of a plan I re-read most is what it rejected, because the code can never tell me that.</p>
+<p>In one plan, two of the three rejected options lost for being hard to read, not for failing.</p>
+<details><summary>Slide text</summary><ul>
+<li>planning · plan + critique</li>
+<li>Before: the plan lived inside the editor</li>
+<li>Later: the plan is a doc committed beside the code</li>
+<li>Kept in the editor&#x27;s internal app data, not as files beside the code</li>
+<li>The chosen approach sits next to the alternatives it rejected</li>
+<li>No plans folder on disk I could open</li>
+<li>The code holds the design that won; the plan holds why the others lost</li>
+<li>Opaque database and cache files, not readable plan text</li>
+<li>Two of the three rejected options lost for being hard to read, not for failing</li>
+<li>Meant to live only on screen, with no supported way to reuse it</li>
+<li>The rejections are the part of the doc that gets re-read</li>
+</ul></details>
+</section>
+<section id="slide-12">
+<h2>12. The wind direction bug</h2>
+<img src="slides/slide-12.png" alt="Slide 12: The wind direction bug" loading="lazy">
+<p>Every wind between 337.5 and 360 degrees rendered as undefined, and no reader noticed.</p>
+<p>Those bearings are a sixteenth of the compass, so the page still looked right to the eye.</p>
+<p>The first boundary test caught it and the same change fixed it: finding what the eye never checked is the first job of a test.</p>
+<details><summary>Slide text</summary><ul>
+<li>configuring · rule + test</li>
+<li>Every wind from between 337.5 and 360 degrees had rendered as undefined since a port to a new language, and no reader had noticed.</li>
+<li>The boundary case was the first thing the new test asked.</li>
+<li>It was the first thing that broke.</li>
+<li>The change that added the test fixed the bug in the same change.</li>
+</ul></details>
+</section>
+<section id="slide-13">
+<h2>13. The same correction, first a prompt, later a rule</h2>
+<img src="slides/slide-13.png" alt="Slide 13: The same correction, first a prompt, later a rule" loading="lazy">
+<p>Each of these started as words I retyped into a prompt every time the problem came back.</p>
+<p>A prompt binds one session; a rule binds every session, and I no longer have to remember to say it.</p>
+<p>For a team this is the cheapest guardrail there is: a correction you made twice belongs in a file, not in someone&#x27;s memory.</p>
+<p>The longest chain ends in a test: a value restated in a second place, fought by hand, then refused by a check.</p>
+<details><summary>Slide text</summary><ul>
+<li>configuring · rule + test</li>
+<li>First typed into a prompt, again each time</li>
+<li>Later a standing rule, written once</li>
+<li>Brevity: a plea for shorter answers, so the reply would not exceed a free tier&#x27;s output limit</li>
+<li>One global rule now asks for short answers, so I stopped pasting the request</li>
+<li>Debugging: describe what the failing test asserts, then what the code does, before choosing which is wrong</li>
+<li>A rule loaded in every session: a likely explanation is only a guess, and every diagnosis comes with a test that could prove it wrong</li>
+<li>One value: asked twice to replace a hardcoded address with a name resolved by one function</li>
+<li>A standing rule: fewer places to change when a threshold moves, and never a threshold hardcoded into a comment or a test</li>
+<li>A reviewer: typed out in full in the prompt box, to be retyped for the next plugin</li>
+<li>Later, a reviewer agent file, with one line on when the tool should call it</li>
+</ul></details>
+</section>
+<section id="slide-14">
+<h2>14. The cost of instructions</h2>
+<img src="slides/slide-14.png" alt="Slide 14: The cost of instructions" loading="lazy">
+<p>The always-loaded instruction file is paid for on every task, including tasks it has nothing to say about.</p>
+<p>My instinct was to add a line whenever something went wrong, and every addition taxed unrelated work.</p>
+<p>So the design problem is subtraction: decide where each instruction lives, because the place decides who pays for it.</p>
+<details><summary>Slide text</summary><ul>
+<li>Context cost (Configuring stage)</li>
+<li>The one instruction file an agent reads at the start of every session:</li>
+<li>is paid for on every task, including tasks it has nothing to say about</li>
+<li>so every line costs something, even on work it never touches</li>
+<li>So the hard part is deciding what to leave out.</li>
+<li>So its design problem is subtraction.</li>
+</ul></details>
+</section>
+<section id="slide-15">
+<h2>15. Duplicated thresholds: only review caught the misses</h2>
+<img src="slides/slide-15.png" alt="Slide 15: Duplicated thresholds: only review caught the misses" loading="lazy">
+<p>An agent can follow a precise rule like never copy a threshold value; a vague keep it tidy it can only agree with.</p>
+<p>Copies of one value went stale silently and only review caught them, so the defect depended on someone reading.</p>
+<p>Now one file holds each value and a retune is a one-place edit: write the constraint where it can be checked.</p>
+<details><summary>Slide text</summary><ul>
+<li>governing · use + test</li>
+<li>An agent can follow a precise rule like &quot;never copy a threshold value&quot;. A vague &quot;keep it tidy&quot; it can only agree with.</li>
+<li>Tuning values lived in the registry that owns them and again in docblocks, test fixtures, mock levels and plan prose.</li>
+<li>Every retune became a grep-and-replace sweep, and the copies I missed were found by review, not by anything failing.</li>
+<li>A standing rule now names the one file that may hold a value and forbids every restatement, the friendly ones included.</li>
+<li>One value, restated wherever it was documented</li>
+<li>After the rule: one place</li>
+<li>Retune the value where it lives</li>
+<li>One file holds each threshold value; copying it anywhere else is forbidden</li>
+<li>Sweep the docblocks, fixtures, mock levels and plan prose</li>
+<li>Review finds the copy the sweep missed</li>
+<li>a retune is a one-place edit</li>
+<li>every retune, by hand</li>
+</ul></details>
+</section>
+<section id="slide-16">
+<h2>16. A rule is an instruction, and an instruction is a request.…</h2>
+<img src="slides/slide-16.png" alt="Slide 16: A rule is an instruction, and an instruction is a request.…" loading="lazy">
+<p>A rule is a request: my banned-word list was politely ignored until the same list became a grep in the test suite.</p>
+<p>Now a match fails the build, and I broke that check on purpose once to prove it could fail.</p>
+<p>That is my answer to the trust question: a check that refuses the work, and that I have watched refuse.</p>
+<details><summary>Slide text</summary><ul>
+<li>governing · use + test</li>
+<li>— My write-up of my own site&#x27;s content rule</li>
+</ul></details>
+</section>
+<section id="slide-17">
+<h2>17. A 100% score that checked the formatting</h2>
+<img src="slides/slide-17.png" alt="Slide 17: A 100% score that checked the formatting" loading="lazy">
+<p>A documentation pass graded its own output and gave itself 100%.</p>
+<p>Its validator checked that 318 references resolved: a real property, but not the one the number sounds like.</p>
+<p>An agent review of the same work found five concrete defects the pass had missed.</p>
+<p>A passing gate is a claim only as wide as what it executed, so ask any score what its inputs were.</p>
+<details><summary>Slide text</summary><ul>
+<li>governing · use + test</li>
+<li>A documentation pass wrote six documents for a small Python tool, then scored itself 100%.</li>
+<li>Its validator checked that 318 references resolved: reference integrity, not whether the documents were true.</li>
+<li>The score&#x27;s inputs were link resolution, a count of document types against a checklist, and a length limit.</li>
+<li>An agent review of the same work found five concrete defects; the pass had found none.</li>
+<li>The pass&#x27;s own score: 100%</li>
+<li>looks like</li>
+<li>actually is</li>
+<li>The documentation is correct</li>
+<li>318 references resolve</li>
+<li>set by  the same pass that wrote the documents</li>
+<li>link resolution, a document-type count, a line-count limit</li>
+</ul></details>
+</section>
+<section id="slide-18">
+<h2>18. Beliefs tested on live data</h2>
+<img src="slides/slide-18.png" alt="Slide 18: Beliefs tested on live data" loading="lazy">
+<p>I believed I knew why two feeds diverged, and walking the live data proved me wrong twice.</p>
+<p>One feed had quietly died, and my staleness plans measured past gaps, which cannot see a feed that dies today.</p>
+<p>I learned both from the walk&#x27;s findings, not from the code: using the running system is a check anyone on a team can run.</p>
+<details><summary>Slide text</summary><ul>
+<li>governing · use + test</li>
+<li>I asked the agent to walk me through the scoring code step by step, in plain language, as if I understood none of it.</li>
+<li>The live data showed a feed that had quietly died, and my plans had missed it. Using the running system is a check I can run without reading the code.</li>
+</ul></details>
+</section>
+<section id="slide-19">
+<h2>19. Eleven of twenty rule changes reversed their author</h2>
+<img src="slides/slide-19.png" alt="Slide 19: Eleven of twenty rule changes reversed their author" loading="lazy">
+<p>Eleven of twenty changes to my instructions reversed or narrowed my own earlier rule or a tool default.</p>
+<p>The rule file is not a list of settled truths; it is a log of my own corrections, with me on both sides.</p>
+<p>That is the feedback loop: keep rules in version control, so each change of mind is reviewable and reversible.</p>
+<details><summary>Slide text</summary><ul>
+<li>What I thought: the rule file holds settled truths</li>
+<li>What it is: a log of my own corrections</li>
+<li>A survey of 20 changes to my instructions found that 11 reverse or narrow my own earlier rule or a default of the tool.</li>
+<li>A skill&#x27;s auto-load became opt-in, an ignore file was retired as never implemented, and a check that blocked releases with uncommitted changes was removed.</li>
+<li>One reversal happened inside a design: a review pass killed the first version of a gate before it shipped.</li>
+<li>The rule file is a correction log, kept in git so every change of mind is on record.</li>
+<li>What the rule said first</li>
+<li>What I changed it to</li>
+<li>A skill that loaded itself on a trigger</li>
+<li>Opt-in only</li>
+<li>An ignore file the rules relied on</li>
+<li>Retired: it was never implemented</li>
+<li>The tool&#x27;s default: start a new branch first</li>
+<li>Stay on the current branch</li>
+</ul></details>
+</section>
+<section id="slide-20">
+<h2>20. Checks that need no code reading</h2>
+<img src="slides/slide-20.png" alt="Slide 20: Checks that need no code reading" loading="lazy">
+<p>Three claims an agent&#x27;s work makes, and three checks that need no code reading.</p>
+<p>The file itself for the edit, a deliberate break for the test, the running app for the chart.</p>
+<p>Each check needed me to name what would look different if the claim were false; that is the skill to teach a team.</p>
+<details><summary>Slide text</summary><ul>
+<li>What the agent&#x27;s work claimed</li>
+<li>The check I ran, outside the code</li>
+<li>The edit landed</li>
+<li>The file&#x27;s modification time, a diff, a separate terminal the agent does not control</li>
+<li>The test passes</li>
+<li>Break the check on purpose and watch it go red, then restore it</li>
+<li>The chart is right</li>
+<li>Use the running app and look at the chart</li>
+</ul></details>
+</section>
+<section id="slide-21">
+<h2>21. Summary</h2>
+<img src="slides/slide-21.png" alt="Slide 21: Summary" loading="lazy">
+<p>Agents do the typing; I decide how it is checked.</p>
+<p>Every section is the same move: take a check out of someone&#x27;s head and put it in a file, a test or a gate.</p>
+<p>One thing to take back to your team: before you trust what an agent built, name the check that would tell you it is wrong.</p>
+<details><summary>Slide text</summary><ul>
+<li>Checking AI output · What a tool reports is a claim until I check it from outside the tool.</li>
+<li>Plan before code · Tests passed on a lucky setting, so review moved to the plan, before any code.</li>
+<li>Rules in files · The jump came when my corrections became files that a test enforces.</li>
+<li>Context cost · Every instruction is paid for on every task, so each rule loads only where it matters.</li>
+<li>Enforcing rules · A rule is a request until a check refuses the work, and I have watched it refuse.</li>
+<li>Name the check · Before you trust what an agent built, name the check that would tell you it is wrong.</li>
+</ul></details>
+</section>
+<section id="slide-22">
+<h2>22. Questions</h2>
+<img src="slides/slide-22.png" alt="Slide 22: Questions" loading="lazy">
+<p>Answer each question with the check behind the claim, not with an opinion.</p>
+<p>If a question has no check behind it yet, say so: that gap is the next rung.</p>
+<details><summary>Slide text</summary><ul>
+<li>Q&amp;A</li>
+<li>Your questions, and the check behind each answer.</li>
+</ul></details>
+</section>
+</body>
+</html>
