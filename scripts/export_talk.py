@@ -62,6 +62,7 @@ def slides(deck: Path):
         lines = []
         for t in shapes:  # a shortened title keeps its full text in the slide text
             lines += t[3][1:] if t is head and title == full else t[3]
+        rest = [ln for t in shapes for ln in (t[3][1:] if t is head else t[3])]
         notes = []
         if slide.has_notes_slide:
             notes = [
@@ -69,7 +70,7 @@ def slides(deck: Path):
                 for ln in slide.notes_slide.notes_text_frame.text.splitlines()
                 if ln.strip()
             ]
-        out.append({"n": n, "title": title, "lines": lines, "notes": notes})
+        out.append({"n": n, "title": title, "lines": lines, "notes": notes, "subtitle": rest[0] if rest else ""})
     return out
 
 
@@ -80,8 +81,8 @@ def image(n: int, width: int) -> str:
 def markdown(deck: list[dict], width: int) -> str:
     first = deck[0]
     md = [f"# {first['title']}", ""]
-    if first["lines"]:
-        md += [first["lines"][0], ""]
+    if first["subtitle"]:
+        md += [first["subtitle"], ""]
     md += [
         "Slides as [PDF](talk.pdf) and [PowerPoint](talk.pptx); the same talk as a [web page](index.html).",
         "",
@@ -127,8 +128,8 @@ def page(deck: list[dict], width: int) -> str:
         "<body>",
         f"<h1>{e(first['title'])}</h1>",
     ]
-    if first["lines"]:
-        out.append(f'<p class="sub">{e(first["lines"][0])}</p>')
+    if first["subtitle"]:
+        out.append(f'<p class="sub">{e(first["subtitle"])}</p>')
     out.append(
         '<nav><a href="talk.pdf">Slides (PDF)</a><a href="talk.pptx">PowerPoint</a><a href="talk.md">Markdown</a></nav>'
     )

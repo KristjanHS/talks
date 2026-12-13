@@ -13,10 +13,11 @@ except ImportError:  # python-pptx lives in slide-pipeline's venv
 
 @unittest.skipIf(Presentation is None, "python-pptx not installed")
 class SlideText(unittest.TestCase):
-    def export(self, text):
+    def export(self, *texts):
         deck = Presentation()
         slide = deck.slides.add_slide(deck.slide_layouts[6])
-        slide.shapes.add_textbox(0, 0, 100, 100).text_frame.text = text
+        for top, text in enumerate(texts):
+            slide.shapes.add_textbox(0, top, 100, 100).text_frame.text = text
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "d.pptx"
             deck.save(path)
@@ -30,6 +31,12 @@ class SlideText(unittest.TestCase):
 
     def test_short_title_is_not_repeated(self):
         self.assertEqual(self.export("Short title")["lines"], [])
+
+    def test_shortened_first_title_does_not_replace_the_subtitle(self):
+        title = "A very long title that certainly runs well past the sixty character limit here"
+        deck = [self.export(title, "Real subtitle")]
+        self.assertEqual(export_talk.markdown(deck, 2).splitlines()[2], "Real subtitle")
+        self.assertIn('<p class="sub">Real subtitle</p>', export_talk.page(deck, 2))
 
 
 if __name__ == "__main__":
