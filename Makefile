@@ -3,6 +3,7 @@
 #                                            write talk.md + index.html, then run the check
 #   make check           public scan + the private scan when its gate is checked out beside this repo
 #   make check-publish   every file version in every commit, and a missing private scan is an error (run before every push)
+#                        needs pdftotext, pdfinfo and qpdf; `make build` also needs pypdf
 #   make test            the check's own tests, including that it fails on a planted phrase
 
 SP ?= ../slide-pipeline
