@@ -177,6 +177,7 @@ nav a{margin-right:1rem}</style>
 <p>The lesson for any team: a tool&#x27;s own success message is a claim, not evidence.</p>
 <details><summary>Slide text</summary><ul>
 <li>asking · test + use</li>
+<li>“help me debug the cursor ide problem: Both Write and StrReplace tools are failing (returning success but not making changes).”</li>
 <li>— My own question to a chat model</li>
 </ul></details>
 </section>
@@ -207,11 +208,9 @@ nav a{margin-right:1rem}</style>
 <details><summary>Slide text</summary><ul>
 <li>planning · plan + critique</li>
 <li>A setting in my first learning project&#x27;s build file was right for the wrong reason, and every test stayed green.</li>
-<li>What it was meant to say: this project ships no installable code, so package nothing.</li>
-<li>What it actually said: search for code folders whose name starts with hands_on_llm, and keep only those.</li>
-<li>No folder had that name, so the search found nothing: the answer I meant, reached by luck.</li>
-<li>A review flagged it, and the search became a plain &quot;no packages&quot; line.</li>
-<li>The tests were green before and after: no amount of running the code would have found it.</li>
+<li>It was meant to say: package nothing.</li>
+<li>It said: package only folders whose name starts with hands_on_llm. No folder had that name, so it was right by luck.</li>
+<li>A review caught it. The tests were green before and after the fix.</li>
 </ul></details>
 </section>
 <section id="slide-11">
@@ -315,6 +314,7 @@ nav a{margin-right:1rem}</style>
 <p>That is my answer to the trust question: a check that refuses the work, and that I have watched refuse.</p>
 <details><summary>Slide text</summary><ul>
 <li>governing · use + test</li>
+<li>“A rule is an instruction, and an instruction is a request. The banned-vocabulary list only became reliable once the same list existed as a grep in the test suite”</li>
 <li>— My write-up of my own site&#x27;s content rule</li>
 </ul></details>
 </section>

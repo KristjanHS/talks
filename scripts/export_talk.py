@@ -57,10 +57,11 @@ def slides(deck: Path):
         # no title shape: the topmost text that is not slide chrome (a rung label, say)
         body = [t for t in shapes if not t[2].startswith("chrome:")]
         head = (named or body or shapes or [None])[0]
-        title = short(head[3][0].strip('“”"')) if head else f"Slide {n}"
+        full = head[3][0].strip('“”"') if head else f"Slide {n}"
+        title = short(full)
         lines = []
-        for t in shapes:
-            lines += t[3][1:] if t is head else t[3]
+        for t in shapes:  # a shortened title keeps its full text in the slide text
+            lines += t[3][1:] if t is head and title == full else t[3]
         notes = []
         if slide.has_notes_slide:
             notes = [

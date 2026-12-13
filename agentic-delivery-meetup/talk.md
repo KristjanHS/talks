@@ -216,6 +216,7 @@ The lesson for any team: a tool's own success message is a claim, not evidence.
 <details><summary>Slide text</summary>
 
 - asking · test + use
+- “help me debug the cursor ide problem: Both Write and StrReplace tools are failing (returning success but not making changes).”
 - — My own question to a chat model
 
 </details>
@@ -258,11 +259,9 @@ That is why review is a separate step from testing in my process, not a nice ext
 
 - planning · plan + critique
 - A setting in my first learning project's build file was right for the wrong reason, and every test stayed green.
-- What it was meant to say: this project ships no installable code, so package nothing.
-- What it actually said: search for code folders whose name starts with hands_on_llm, and keep only those.
-- No folder had that name, so the search found nothing: the answer I meant, reached by luck.
-- A review flagged it, and the search became a plain "no packages" line.
-- The tests were green before and after: no amount of running the code would have found it.
+- It was meant to say: package nothing.
+- It said: package only folders whose name starts with hands_on_llm. No folder had that name, so it was right by luck.
+- A review caught it. The tests were green before and after the fix.
 
 </details>
 
@@ -404,6 +403,7 @@ That is my answer to the trust question: a check that refuses the work, and that
 <details><summary>Slide text</summary>
 
 - governing · use + test
+- “A rule is an instruction, and an instruction is a request. The banned-vocabulary list only became reliable once the same list existed as a grep in the test suite”
 - — My write-up of my own site's content rule
 
 </details>
