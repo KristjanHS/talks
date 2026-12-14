@@ -90,7 +90,7 @@ The ladder names each rung after what you hand the agent: a question, a snippet,
 
 It maps where the checking happens; it is not a ranking of skill or of how much code an agent writes.
 
-Answer for an ordinary week, not your best day; the arrow marks where I expect most hands.
+Answer for an ordinary week, not your best day; the bracket marks where I expect most hands.
 
 For a team lead the useful question is which rung the team works on, because each rung needs a different check.
 
