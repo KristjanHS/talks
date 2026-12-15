@@ -142,16 +142,16 @@ nav a{margin-right:1rem}</style>
 <section id="slide-7">
 <h2>7. Rungs 5–6: a policy and its gate</h2>
 <img src="slides/slide-07.png" alt="Slide 7: Rungs 5–6: a policy and its gate" loading="lazy">
-<p>At rung five the policy lives in the repo: I ask for hype in one sentence and the writing rule swaps in evidence, without my repeating the rule in the prompt.</p>
-<p>At rung six I hand over a plan, and the process breaks its own new test on purpose before it trusts the green.</p>
+<p>Both rungs run in ai-coding-journey, the private repo this talk is built from. At rung five the policy lives in the repo: I ask for hype in one sentence and the writing rule swaps in evidence, without my repeating the rule in the prompt.</p>
+<p>At rung six /impag hands the agent a plan file, and the agent works through it without stopping to ask; it breaks its own new test on purpose before it trusts the green.</p>
 <p>A gate that has never failed proves nothing; red first, then green, is what makes the green mean something.</p>
-<p>The same run ends with a sweep: several scanners, one table, the worst finding on top.</p>
+<p>The same run ends with /sweep: every security and policy scanner, one table, the worst finding on top.</p>
 <details><summary>Slide text</summary><ul>
 <li>What is the item that YOU hand over to your coding agent most days?</li>
 <li>That&#x27;s your rung.</li>
-<li>The same agent in a real repo: CLAUDE.md, rules that load by path, /impag, /sweep</li>
-<li>5  configuring  ·  Claude Code, this repo</li>
-<li>6  governing  ·  Claude Code, this repo</li>
+<li>The same agent in a real repo: CLAUDE.md, rules that load by path, /impag to carry out a written plan, /sweep to run every scanner</li>
+<li>5  configuring  ·  Claude Code, ai-coding-journey</li>
+<li>6  governing  ·  Claude Code, ai-coding-journey</li>
 <li>/context</li>
 <li>In content/atoms/governing--</li>
 <li>the-agent-meets-the-gate.md,</li>
@@ -205,6 +205,7 @@ nav a{margin-right:1rem}</style>
 <p>Green before the fix and green after: a test suite checks what the code does, not why it does it.</p>
 <p>The setting worked only because no folder matched the name; a review read the intent and caught it.</p>
 <p>That is why review is a separate step from testing in my process, not a nice extra.</p>
+<p>The fix, with the review finding in its message: <a href="https://github.com/KristjanHS/learning-hands-on-llm/commit/e296fdd280d20dc5993a8a3280056d8acd7fd766">https://github.com/KristjanHS/learning-hands-on-llm/commit/e296fdd280d20dc5993a8a3280056d8acd7fd766</a></p>
 <details><summary>Slide text</summary><ul>
 <li>planning · plan + critique</li>
 <li>A setting in my first learning project&#x27;s build file was right for the wrong reason, and every test stayed green.</li>
@@ -240,6 +241,7 @@ nav a{margin-right:1rem}</style>
 <p>Every wind between 337.5 and 360 degrees rendered as undefined, and no reader noticed.</p>
 <p>Those bearings are a sixteenth of the compass, so the page still looked right to the eye.</p>
 <p>The first boundary test caught it and the same change fixed it: finding what the eye never checked is the first job of a test.</p>
+<p>The test, with the fix named in its comment: <a href="https://github.com/KristjanHS/dewpoint-ts/blob/e5b5ca5f7c1643ddf818d31f44cf6554a148f59d/lib/geo.test.ts#L50-L55">https://github.com/KristjanHS/dewpoint-ts/blob/e5b5ca5f7c1643ddf818d31f44cf6554a148f59d/lib/geo.test.ts#L50-L55</a></p>
 <details><summary>Slide text</summary><ul>
 <li>configuring · rule + test</li>
 <li>Every wind from between 337.5 and 360 degrees had rendered as undefined since a port to a new language, and no reader had noticed.</li>
@@ -254,7 +256,7 @@ nav a{margin-right:1rem}</style>
 <p>Each of these started as words I retyped into a prompt every time the problem came back.</p>
 <p>A prompt binds one session; a rule binds every session, and I no longer have to remember to say it.</p>
 <p>For a team this is the cheapest guardrail there is: a correction you made twice belongs in a file, not in someone&#x27;s memory.</p>
-<p>The longest chain ends in a test: a value restated in a second place, fought by hand, then refused by a check.</p>
+<p>The longest chain ends in a test: a value restated in a second place, fought by hand, then refused by a test that fails when a threshold value is typed again outside the file that owns it: <a href="https://github.com/KristjanHS/crash-dash/blob/508fa94d8f57f9e6de2d1d8e6a884e9f40624e9a/src/threshold-single-source.test.ts#L8-L12">https://github.com/KristjanHS/crash-dash/blob/508fa94d8f57f9e6de2d1d8e6a884e9f40624e9a/src/threshold-single-source.test.ts#L8-L12</a></p>
 <details><summary>Slide text</summary><ul>
 <li>configuring · rule + test</li>
 <li>First typed into a prompt, again each time</li>
@@ -400,7 +402,7 @@ nav a{margin-right:1rem}</style>
 <p>One thing to take back to your team: before you trust what an agent built, name the check that would tell you it is wrong.</p>
 <details><summary>Slide text</summary><ul>
 <li>Checking AI output · What a tool reports is a claim until I check it from outside the tool.</li>
-<li>Plan before code · Tests passed on a lucky setting, so review moved to the plan, before any code.</li>
+<li>Plan before code · Green tests missed a setting that was right by luck; a review caught it, and a plan in a file gets that review before any code.</li>
 <li>Rules in files · The jump came when my corrections became files that a test enforces.</li>
 <li>Context cost · Every instruction is paid for on every task, so each rule loads only where it matters.</li>
 <li>Enforcing rules · A rule is a request until a check refuses the work, and I have watched it refuse.</li>

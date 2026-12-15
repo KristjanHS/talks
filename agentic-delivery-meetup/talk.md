@@ -169,21 +169,21 @@ The climb is not smooth: for me the first rungs came close together, and the pla
 
 ![Slide 7: Rungs 5–6: a policy and its gate](slides/slide-07.png)
 
-At rung five the policy lives in the repo: I ask for hype in one sentence and the writing rule swaps in evidence, without my repeating the rule in the prompt.
+Both rungs run in ai-coding-journey, the private repo this talk is built from. At rung five the policy lives in the repo: I ask for hype in one sentence and the writing rule swaps in evidence, without my repeating the rule in the prompt.
 
-At rung six I hand over a plan, and the process breaks its own new test on purpose before it trusts the green.
+At rung six /impag hands the agent a plan file, and the agent works through it without stopping to ask; it breaks its own new test on purpose before it trusts the green.
 
 A gate that has never failed proves nothing; red first, then green, is what makes the green mean something.
 
-The same run ends with a sweep: several scanners, one table, the worst finding on top.
+The same run ends with /sweep: every security and policy scanner, one table, the worst finding on top.
 
 <details><summary>Slide text</summary>
 
 - What is the item that YOU hand over to your coding agent most days?
 - That's your rung.
-- The same agent in a real repo: CLAUDE.md, rules that load by path, /impag, /sweep
-- 5  configuring  ·  Claude Code, this repo
-- 6  governing  ·  Claude Code, this repo
+- The same agent in a real repo: CLAUDE.md, rules that load by path, /impag to carry out a written plan, /sweep to run every scanner
+- 5  configuring  ·  Claude Code, ai-coding-journey
+- 6  governing  ·  Claude Code, ai-coding-journey
 - /context
 - In content/atoms/governing--
 - the-agent-meets-the-gate.md,
@@ -255,6 +255,8 @@ The setting worked only because no folder matched the name; a review read the in
 
 That is why review is a separate step from testing in my process, not a nice extra.
 
+The fix, with the review finding in its message: https://github.com/KristjanHS/learning-hands-on-llm/commit/e296fdd280d20dc5993a8a3280056d8acd7fd766
+
 <details><summary>Slide text</summary>
 
 - planning · plan + critique
@@ -303,6 +305,8 @@ Those bearings are a sixteenth of the compass, so the page still looked right to
 
 The first boundary test caught it and the same change fixed it: finding what the eye never checked is the first job of a test.
 
+The test, with the fix named in its comment: https://github.com/KristjanHS/dewpoint-ts/blob/e5b5ca5f7c1643ddf818d31f44cf6554a148f59d/lib/geo.test.ts#L50-L55
+
 <details><summary>Slide text</summary>
 
 - configuring · rule + test
@@ -323,7 +327,7 @@ A prompt binds one session; a rule binds every session, and I no longer have to 
 
 For a team this is the cheapest guardrail there is: a correction you made twice belongs in a file, not in someone's memory.
 
-The longest chain ends in a test: a value restated in a second place, fought by hand, then refused by a check.
+The longest chain ends in a test: a value restated in a second place, fought by hand, then refused by a test that fails when a threshold value is typed again outside the file that owns it: https://github.com/KristjanHS/crash-dash/blob/508fa94d8f57f9e6de2d1d8e6a884e9f40624e9a/src/threshold-single-source.test.ts#L8-L12
 
 <details><summary>Slide text</summary>
 
@@ -520,7 +524,7 @@ One thing to take back to your team: before you trust what an agent built, name 
 <details><summary>Slide text</summary>
 
 - Checking AI output · What a tool reports is a claim until I check it from outside the tool.
-- Plan before code · Tests passed on a lucky setting, so review moved to the plan, before any code.
+- Plan before code · Green tests missed a setting that was right by luck; a review caught it, and a plan in a file gets that review before any code.
 - Rules in files · The jump came when my corrections became files that a test enforces.
 - Context cost · Every instruction is paid for on every task, so each rule loads only where it matters.
 - Enforcing rules · A rule is a request until a check refuses the work, and I have watched it refuse.

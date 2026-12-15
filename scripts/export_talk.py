@@ -12,6 +12,7 @@ collapsed block so it stays searchable. Needs python-pptx (slide-pipeline's .ven
 from __future__ import annotations
 
 import html
+import re
 import sys
 from pathlib import Path
 
@@ -117,6 +118,14 @@ nav a{margin-right:1rem}
 """.strip()
 
 
+URL = re.compile(r'https://[^\s<"]*[^\s<".,;:)]')
+
+
+def linked(escaped: str) -> str:
+    """Escaped note text with each https URL made a link (talk.md gets this from GitHub's autolink)."""
+    return URL.sub(lambda m: f'<a href="{m[0]}">{m[0]}</a>', escaped)
+
+
 def page(deck: list[dict], width: int) -> str:
     e = html.escape
     first = deck[0]
@@ -144,7 +153,7 @@ def page(deck: list[dict], width: int) -> str:
             f"<h2>{s['n']}. {e(s['title'])}</h2>",
             f'<img src="{image(s["n"], width)}" alt="{alt}" loading="lazy">',
         ]
-        out += [f"<p>{e(ln)}</p>" for ln in s["notes"]]
+        out += [f"<p>{linked(e(ln))}</p>" for ln in s["notes"]]
         if s["lines"]:
             out.append("<details><summary>Slide text</summary><ul>")
             out += [f"<li>{e(ln)}</li>" for ln in s["lines"]]

@@ -39,6 +39,13 @@ class SlideText(unittest.TestCase):
         self.assertIn("[web page](https://kristjanhs.github.io/talks/my-talk/)", export_talk.markdown(deck, 2, "my-talk"))
         self.assertIn('<p class="sub">Real subtitle</p>', export_talk.page(deck, 2))
 
+    def test_note_url_is_a_link_without_its_trailing_period(self):
+        deck = [{**self.export("Title"), "notes": ["The fix: https://github.com/o/r/commit/abc#L1."]}]
+        self.assertIn(
+            '<p>The fix: <a href="https://github.com/o/r/commit/abc#L1">https://github.com/o/r/commit/abc#L1</a>.</p>',
+            export_talk.page(deck, 2),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
