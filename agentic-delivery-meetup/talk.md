@@ -217,7 +217,7 @@ The lesson for any team: a tool's own success message is a claim, not evidence.
 
 - asking · test + use
 - “help me debug the cursor ide problem: Both Write and StrReplace tools are failing (returning success but not making changes).”
-- — My own question to a chat model
+- – My own question to a chat model
 
 </details>
 
@@ -408,7 +408,7 @@ That is my answer to the trust question: a check that refuses the work, and that
 
 - governing · use + test
 - “A rule is an instruction, and an instruction is a request. The banned-vocabulary list only became reliable once the same list existed as a grep in the test suite”
-- — My write-up of my own site's content rule
+- – My write-up of my own site's content rule
 
 </details>
 
